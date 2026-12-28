@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Продуктовая аналитика · Диагностика</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152e32;--muted:#516868;--line:#d7e1df;--lime:#d3fb76;--teal:#086956;--bg:#f4f6f3;--orange:#a43d18}
+body{margin:0;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}button,input,textarea{font:inherit;color:inherit}button,a{touch-action:manipulation}button{border:1px solid var(--line);background:white;cursor:pointer;border-radius:12px;padding:11px 16px;font-weight:600;transition:background .16s}button:hover{background:#edf5ee}button:disabled{opacity:.42;cursor:default}button:focus-visible,a:focus-visible,textarea:focus,input:focus{outline:3px solid #229e84;outline-offset:3px}
+a{color:var(--teal);font-weight:600;text-underline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.15;letter-spacing:-.03em}h1{font-size:clamp(34px,4vw,54px);font-weight:700}h2{font-size:clamp(24px,2.4vw,33px)}h3{font-size:21px}
+small,.small{font-size:14px;color:var(--muted)}.mini{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--teal)}
+main,header{width:min(1120px,93%);margin:auto}header,.line,.row,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line{justify-content:space-between}header{min-height:76px;padding:14px 0}.brand{font-weight:720;letter-spacing:-.03em;font-size:19px;display:flex;align-items:center;gap:10px}.mark{background:var(--ink);border-radius:11px;width:36px;height:36px;padding:8px;display:flex;align-items:end;gap:3px}.mark b{width:5px;height:45%;background:var(--lime);border-radius:2px}.mark b:nth-child(2){height:100%}.mark b:last-child{height:70%}
+main{padding:10px 0 42px}.hero{background:#113339;color:white;display:grid;grid-template-columns:1.28fr 1fr;border-radius:26px;overflow:hidden;position:relative;align-items:center}.hero .lead{padding:45px 0 45px 44px;z-index:1}.hero p{color:#d1e2df;font-size:17px;margin:20px 0 26px;max-width:535px}.hero .mini{color:var(--lime);margin-bottom:20px}.hero svg{width:100%;display:block}
+.pri{background:var(--lime);border-color:transparent;color:#133329;padding:13px 22px}.pri:hover{background:#b4ed4f}.solid{background:var(--teal);color:white;border-color:transparent}.solid:hover{background:#064a3e}.quiet{background:transparent;border:0;padding:8px;font-size:14px}.light{background:#edf7ef;color:#135846;border-color:#bcdfc9}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:26px;min-width:0}.intro{display:grid;grid-template-columns:1.24fr 1fr;gap:16px;margin-top:18px}.item{padding:11px 0;border-bottom:1px solid #e3ebe8;gap:10px}.item:last-child{border:0;padding-bottom:0}.item span:first-child{color:var(--teal);font:13px ui-monospace,monospace}.item strong{font-size:15px;font-weight:600;flex:1}
+.list{margin:14px 0;padding-left:22px}.list li{margin:8px 0}.note{font-size:14px;background:#eef5f1;color:#345a51;padding:14px 16px;border-radius:13px;overflow-wrap:anywhere}.help{font-size:14px;color:var(--muted);margin:14px 0}.shell{display:grid;grid-template-columns:255px 1fr;gap:18px;align-items:start}.sidebar{padding:20px}.nav{font-size:14px;display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;padding:10px 9px;border:0;margin:3px 0;border-radius:9px}.nav.on{background:#13373a;color:white}.nav span{font-weight:400;font-variant-numeric:tabular-nums}.track{background:#e2ebe6;border-radius:6px;overflow:hidden;height:7px;margin:12px 0 16px}.track div{background:#14846a;height:100%}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}.dot{width:32px;height:34px;padding:0;border-radius:8px;font-size:14px}.dot.done{background:#c9f1dc;color:#125344;border-color:#adddc3}.dot.unsure{background:#ffedc5;border-color:#f0d7a4;color:#795015}.dot.here{box-shadow:0 0 0 2px var(--ink);font-weight:700}
+.task{padding:clamp(19px,3vw,34px)}.task h2{margin:18px 0 16px}.question{font-size:18px;line-height:1.5;margin:12px 0 18px}.choices{display:grid;gap:10px}.choice{text-align:left;font-weight:400;display:flex;align-items:center;gap:12px;width:100%;padding:13px 15px}.choice i{display:grid;place-items:center;flex:none;border-radius:7px;width:28px;height:28px;background:#f0f3f1;font:600 14px Arial}.choice.pick{background:#edf9ef;border-color:#20846e;box-shadow:inset 0 0 0 1px #20846e}.pick i{background:var(--teal);color:white}.choice span{min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
+textarea,input[type=text]{padding:14px;border:1px solid #afc3be;background:#fbfcfa;border-radius:12px;width:100%;display:block;min-width:0}textarea{resize:vertical;min-height:154px}input[type=checkbox]{accent-color:var(--teal);height:17px;width:17px;vertical-align:middle}.units{display:flex;align-items:center;gap:12px;font-weight:600}.units input{max-width:240px;font-size:20px;font-variant-numeric:tabular-nums}.mono,pre,code{font:15px/1.55 ui-monospace,Consolas,monospace}pre{background:#17383b;color:#effaf8;padding:18px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0}.actions{justify-content:space-between;border-top:1px solid var(--line);padding-top:18px;margin-top:22px}.tag{border-radius:20px;background:#e8f4eb;color:#135647;font-weight:600;font-size:13px;padding:5px 11px}.tag.warn{background:#fff1d6;color:#80520e}.tag.bad{background:#ffebe3;color:#883616}.bar{height:4px;background:var(--lime);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-size:13px}caption{text-align:left;font-size:14px;margin:8px 0;font-weight:600}.case{border-radius:14px;background:#f1f5f2;padding:16px;margin:16px 0}.case p{font-size:15px}.case table{margin-top:7px}.case td{white-space:nowrap}.case tr:last-child td{border:none}.clock{font-variant-numeric:tabular-nums;font-weight:600}.tight{max-width:780px;margin:auto}.flow>*+*{margin-top:16px}.result{display:grid;grid-template-columns:1.12fr 1fr;gap:16px;margin-top:16px}.review{margin-top:18px}.course{border-top:1px solid var(--line);padding-top:14px}.course p{font-size:15px;margin-top:6px}.summary{color:white;background:#14373c;border-radius:20px;padding:28px}.summary p{color:#d6e5e3}.summary .mini{color:var(--lime)}.review details{border-top:1px solid var(--line);padding:14px 0}.review summary{cursor:pointer;font-weight:600}.review p{margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}.review .question{font-size:16px}
+#toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;border-radius:14px;padding:12px 16px;box-shadow:0 6px 24px #1233;z-index:4;max-width:92vw;width:max-content}dialog{border:none;border-radius:20px;padding:28px;max-width:min(500px,92vw);color:var(--ink)}dialog::backdrop{background:#0d252bc9}dialog p{margin:15px 0}.badtext{color:var(--orange)}.green{color:var(--teal)}.foot{font-size:13px;color:var(--muted);text-align:center;margin:20px auto}.linkbtn{border:none;background:none;text-decoration:underline;color:var(--teal);font-size:14px;padding:5px}.smenu{display:none}
+@media(max-width:850px){.hero .lead{padding:30px}.hero{grid-template-columns:1.4fr 1fr}.intro,.result{grid-template-columns:1fr}.shell{grid-template-columns:1fr}.sidebar{padding:14px 18px}.sidebar .track{margin:10px 0 0}.smenu{display:block}.menu:not(.show){display:none}.brand{font-size:16px}.hero h1{font-size:34px}.hero svg{margin-left:-10px}.panel{padding:20px}.nav{font-size:15px}}
+@media(max-width:620px){main,header{width:94%}header{gap:5px;min-height:55px;padding:10px 0}.hero{display:block}.hero .lead{padding:24px 20px}.hero svg{display:none}.hero h1{font-size:31px}.hero p,.question{font-size:16px}.hero .mini{font-size:11px}.brand{font-size:14px}.mark{width:30px;height:30px;padding:6px}.row{gap:8px}.clock{font-size:14px}.panel,.summary{padding:16px}button{font-size:14px;padding:11px}.quiet{padding:5px}.case{padding:11px}.case th,.case td{padding:6px 3px;font-size:12px}.choice{padding:11px;font-size:15px}.small,small{font-size:13px}.sideInfo{display:none}.actions{gap:8px}.hero .pri{width:100%}h2{font-size:23px}.units input{max-width:60%}.mono,pre{font-size:13px}.item strong{font-size:14px}.task .mini{letter-spacing:.04em}.tag{font-size:12px}.item{flex-wrap:nowrap}.task>.line{gap:7px}}
+</style></head>
+<body><header><div class="brand"><div class="mark" aria-hidden="true"><b></b><b></b><b></b></div>Продуктовая аналитика</div><div class="row" id="status"></div></header>
+<main id="root"></main><div id="toast" role="status" hidden></div>
+<dialog id="dialog"><h3 id="dh"></h3><p id="dp"></p><div class="row" id="db"></div></dialog>
+<script>
+'use strict';
+
+const sections=['Продуктовые метрики','Теория вероятностей','SQL','Статистика и A/B','Кейс «Копилка»','Python'];
+const lengths=['8 мин','12 мин','15 мин','8 мин','17 мин','+ 5 мин'];
+const Q=[];
+let s=0;
+const add=(title,q,a,unit,why,extra='',opts=null)=>Q.push({s,title,q,a,unit,why,extra,opts});
+function pick(title,q,opts,a,why,extra=''){add(title,q,a,'',why,extra,opts)}
+function openQ(title,q,why,extra=''){add(title,q,null,'',why,extra)}
+add('Клик и покупка','Кнопку «Кроссовки» увидели 12 000 человек. По ней кликнули 1 800 уникальных пользователей, из них 216 купили товар. Какова конверсия из клика в покупку? Введи число в процентах.',12,'%','В знаменателе нужны кликнувшие. 216 / 1 800 = 12%. Конверсия из показа в покупку равна 1,8%.');
+add('Размер изменения','После изменения меню CTR вырос с 8% до 10%. На сколько процентов он вырос относительно исходного значения?',25,'%','(10 − 8) / 8 = 25%. Абсолютная разница составляет 2 процентных пункта.');
+add('Удержание когорты','В понедельник впервые зашли 800 человек. На следующий день из них вернулись 320. Ровно через семь дней зашли 144 человека из исходной когорты. Всего за эту неделю хотя бы раз вернулись 450. Чему равен классический Retention D7?',18,'%','144 / 800 = 18%. Считаем активных именно на седьмой день от всей исходной когорты.');
+add('Экономика предложения','Из 1 000 клиентов, получивших предложение, 120 сделали заказ. Без предложения по надёжной оценке заказали бы 90. Маржа на заказ до бонуса — 250 ₽. Каждый из 120 покупателей получил бонус 80 ₽ за счёт компании. У каждого один заказ. Чему равен дополнительный финансовый результат акции? Укажи знак, если это убыток.',-2100,'₽','(120 − 90) × 250 − 120 × 80 = −2 100 ₽. Бонус оплачивается и для тех, кто купил бы без него.');
+pick('Что считать успехом','Команда хочет, чтобы больше новых клиентов превратились в регулярно платящих. На A/B-тест есть 30 дней наблюдения за каждым участником. Какую основную метрику ты выберешь?',[
+'Среднее число покупок среди тех, кто хотя бы раз заплатил',
+'Доля всех назначенных в группу новых клиентов с покупками хотя бы в трёх разных неделях за 30 дней',
+'Сумма платежей на одного активного плательщика за 30 дней',
+'Доля новых клиентов, добавивших карту в первый день'],1,'Нужен показатель регулярности с неизменным знаменателем. Среднее только среди плательщиков может расти при сокращении их числа.');
+s=1;
+add('Независимые попытки','Вероятность успешной оплаты при каждой попытке — 80%. У клиента максимум три независимые попытки. Какова вероятность, что хотя бы одна пройдёт? Дай ответ в процентах.',99.2,'%','Проще посчитать противоположное событие. Три отказа подряд имеют вероятность 0,2³ = 0,008. Успех хотя бы раз — 99,2%.');
+add('Выбор без возвращения','В папке 10 обращений, 4 из них связаны с оплатой. Аналитик случайно берёт два разных обращения. Какова вероятность, что оба связаны с оплатой? Ответ в процентах, округли до сотых.',13.33,'%','4/10 × 3/9 = 2/15, то есть примерно 13,33%. После первого выбора изменились и числитель, и знаменатель.');
+add('Сигнал системы','Из всех переводов 2% подозрительны по итогам ручной проверки. Алгоритм помечает 90% таких переводов и 5% остальных. Какова вероятность, что случайный помеченный перевод действительно подозрителен? Ответ в процентах, округли до сотых.',26.87,'%','На 10 000 переводов получим 180 верных сигналов и 490 ложных. Среди срабатываний доля верных равна 180/670 ≈ 26,87%.');
+add('Стоимость бонуса','За платёж банк случайно выдаёт ровно один бонус. С вероятностью 1% клиент получает 1 000 ₽, с вероятностью 9% — 100 ₽, в остальных случаях — 5 ₽. Сколько рублей в среднем стоит один такой бонус?',23.5,'₽','1 000 × 0,01 + 100 × 0,09 + 5 × 0,90 = 23,50 ₽.');
+add('Один из двух','Два клиента независимо подключают услугу. Для первого вероятность подключения 60%, для второго 30%. Известно, что хотя бы один подключил услугу. Какова вероятность, что подключили оба? Дай ответ в процентах.',25,'%','P(оба) = 0,6 × 0,3 = 0,18. P(хотя бы один) = 1 − 0,4 × 0,7 = 0,72. Искомая вероятность 0,18 / 0,72 = 25%.');
+openQ('Объясни решение вслух','Есть две коробки с картами. В первой две золотые и одна синяя, во второй одна золотая и три синие. Равновероятно выбирают коробку, затем случайную карту из неё. Первая карта оказалась золотой. Какова вероятность, что следующая карта из той же коробки тоже золотая, если первую не возвращать? Напиши ответ и объясни ход решения в 2–5 строках.','Среди увидевших золото вероятность первой коробки (2/3) / (2/3 + 1/4) = 8/11. Из первой коробки второе золото выпадает с вероятностью 1/2, из второй — 0. Итог 4/11 ≈ 36,36%. Для разбора важен переход к условной вероятности.');
+s=2;
+pick('Клиенты без платежей','В users одна строка на клиента, в payments — по строке на платёж. Как присоединить только успешные платежи, сохранив и клиентов без единого успешного платежа? Предположи SELECT … FROM users u.',[
+"LEFT JOIN payments p ON p.uid = u.uid WHERE p.status = 'ok'",
+"INNER JOIN payments p ON p.uid = u.uid AND p.status = 'ok'",
+"LEFT JOIN payments p ON p.uid = u.uid AND p.status = 'ok'",
+"LEFT JOIN payments p ON p.uid = u.uid WHERE p.status = 'ok' OR p.uid IS NULL"],2,'Фильтрация в ON ограничивает правую таблицу до соединения. Последний вариант теряет клиентов, у которых есть только неудачные попытки.');
+add('Сколько строк вернётся','Для одного клиента в users есть одна запись, в orders — две записи, в sessions — три. Других клиентов нет. Что вернёт этот запрос?',6,'строк','У каждого из двух заказов будет три пары с сессиями. Всего 2 × 3 = 6. Для сумм по заказам такой JOIN приведёт к завышению.',`SELECT COUNT(*)
+FROM users u
+JOIN orders o ON u.uid = o.uid
+JOIN sessions s ON u.uid = s.uid;`);
+add('Оконный ранг','Пять клиентов потратили 900, 900, 600, 400 и 400 ₽ соответственно. Какое значение r получит клиент с суммой 600 ₽?',3,'','У двух первых клиентов одинаковый ранг 1. RANK пропускает 2. У DENSE_RANK следующий ранг был бы 2.',`SELECT uid, total,
+       RANK() OVER (ORDER BY total DESC) AS r
+FROM spending;`);
+pick('Предыдущая операция','Строки payments содержат uid, уникальный payment_id, paid_at и amount. Как получить сумму предыдущего платежа этого же клиента? При совпадении времени первым идёт меньший payment_id.',[
+'LAG(amount) OVER (PARTITION BY uid ORDER BY paid_at, payment_id)',
+'LAG(amount) OVER (ORDER BY paid_at, payment_id)',
+'LEAD(amount) OVER (PARTITION BY uid ORDER BY paid_at, payment_id)',
+'LAG(amount) OVER (PARTITION BY payment_id ORDER BY paid_at, uid)'],0,'PARTITION BY uid отделяет клиентов. LAG получает предыдущую строку в однозначно заданном порядке.');
+pick('Повторные покупатели','Одна строка в orders соответствует одному заказу. Нужны клиенты минимум с двумя оплаченными заказами. Как закончить запрос SELECT uid FROM orders в PostgreSQL?',[
+"WHERE status = 'paid' AND COUNT(*) >= 2 GROUP BY uid",
+"GROUP BY uid HAVING COUNT(*) >= 2 AND MAX(status) = 'paid'",
+"WHERE status = 'paid' GROUP BY uid HAVING COUNT(DISTINCT uid) >= 2",
+"WHERE status = 'paid' GROUP BY uid HAVING COUNT(*) >= 2"],3,'WHERE отбирает оплаченные заказы, GROUP BY объединяет по клиенту, HAVING проверяет размер каждой группы.');
+openQ('Напиши SQL самостоятельно','Для каждого варианта A и B выведи variant, число участников, число участников хотя бы с одной успешной оплатой и конверсию в процентах. Окно для каждого — от момента назначения включительно до 7 суток спустя исключительно. Участвуют оба варианта, каждый клиент назначен один раз. Сохрани вариант даже при нуле оплат. Можно писать на PostgreSQL или указать свой диалект.','Пример на PostgreSQL с подсчётом уникальных плательщиков. Допустимы эквивалентные решения через EXISTS или предварительную агрегацию.\n\nSELECT a.variant, COUNT(DISTINCT a.uid) AS users,\n       COUNT(DISTINCT p.uid) AS payers,\n       100.0 * COUNT(DISTINCT p.uid) / COUNT(DISTINCT a.uid) AS cr\nFROM assigned a\nLEFT JOIN payments p ON p.uid = a.uid\n AND p.status = \'ok\' AND p.paid_at >= a.assigned_at\n AND p.paid_at < a.assigned_at + INTERVAL \'7 days\'\nGROUP BY a.variant;','assigned(uid, variant, assigned_at)\npayments(uid, paid_at, status)\n\nУспех — status = \'ok\'. Время в UTC.\nВозможны повторные платежи.');
+s=3;
+pick('Смена меню','На главной странице магазина заменили подборку кроссовок. Через месяц CTR оказался выше. Сравнили два последовательных месяца без контрольной группы. Какой вывод наиболее точен?',[
+'При достаточно большом числе показов можно приписать изменение CTR подборке',
+'Рост CTR доказывает рост продаж, если число показов не изменилось',
+'CTR в следующем месяце был выше. Вклад подборки отдельно пока не установлен',
+'Если рост статистически значим, влияние сезонности исключено'],2,'Наблюдаем изменение, но одновременно могли измениться трафик, акции или ассортимент. Значимость сама по себе не исключает смешение факторов.');
+pick('Значимость','В корректно запланированном двустороннем тесте получили p-value = 0,03. Как это интерпретировать?',[
+'Вероятность того, что нулевая гипотеза верна, равна 3%',
+'Если нулевая гипотеза и допущения верны, вероятность получить столь же или более экстремальную статистику равна 3%',
+'Вероятность воспроизвести результат в следующем тесте равна 97%',
+'Истинный эффект составляет не менее 3%'],1,'p-value описывает возможные данные при нулевой гипотезе. Вероятность самой гипотезы он не даёт.');
+pick('Цена решения','Прирост конверсии B относительно A оценили в +0,7 п.п. Двусторонний 95%-й доверительный интервал от +0,1 до +1,3 п.п. Для окупаемости нужно +0,9 п.п. Что следует из этих данных?',[
+'Рост статистически значим на уровне 5%, но окупаемость пока не установлена',
+'Рост незначим, потому что порог окупаемости внутри интервала',
+'Вариант точно убыточен, потому что 0,7 меньше 0,9',
+'Вариант точно окупается, поскольку весь интервал выше нуля'],0,'Интервал исключает ноль, но включает значения и ниже, и выше границы окупаемости.');
+add('Размер выборки','При фиксированных значимости, мощности, дисперсии и соотношении групп для обнаружения эффекта в 2 п.п. нужно 5 000 пользователей на группу. Сколько примерно понадобится на группу для эффекта в 1 п.п.? Используй обычное приближение для больших выборок.',20000,'человек','Размер выборки при прочих равных обратно пропорционален квадрату минимального обнаруживаемого эффекта. Уменьшение эффекта вдвое требует вчетверо больше наблюдений.');
+pick('Проверка эксперимента','Назначение вариантов должно быть 50/50 независимо для каждого клиента. В журнале назначений зафиксировано 56 000 клиентов A и 44 000 B. В B выше конверсия. Какой первый шаг разумнее?',[
+'Проверить значимость разницы конверсий и сразу запустить победителя при p < 0,05',
+'Удалить случайные 12 000 клиентов из A и сравнить группы равного размера',
+'Сравнить только клиентов, вернувшихся в приложение на следующий день',
+'Проверить распределение назначений, дубли, потери событий и фильтры до оценки эффекта'],3,'Такой перекос крайне маловероятен при случайном делении 50/50. Нужно найти источник несоответствия долей групп, иначе эффекту нельзя доверять.');
+s=4;
+const caseBox=`<div class="case"><p>Банк обновил экран «Копилка». До и после запуска взяли по одной неделе первых показов. Клиенты в периодах разные, каждый учтён один раз. Все наблюдались полные 7 суток. Успех — первое пополнение в эти 7 суток. Случайного разделения не было.</p><table><caption>Клиенты с первым показом и пополнением</caption><thead><tr><th>Период</th><th>Сегмент</th><th>Увидели</th><th>Пополнили</th></tr></thead><tbody><tr><td>До</td><td>Новые</td><td>1 000</td><td>100</td></tr><tr><td>До</td><td>Давние</td><td>4 000</td><td>1 200</td></tr><tr><td>После</td><td>Новые</td><td>3 000</td><td>360</td></tr><tr><td>После</td><td>Давние</td><td>2 000</td><td>640</td></tr></tbody></table><small>Новые — клиенты банка менее 30 дней на момент показа. Данные учебные.</small></div>`;
+openQ('Сообщение продакт-менеджеру','Продакт пишет «Кажется, мы сломали воронку. Откатываем экран сегодня?» Ответь в 4–7 предложениях. Обоснуй цифрами, что произошло, предложи решение на сегодня и укажи, какие проверки могут его изменить.','Ожидается сравнение 26% и 20% в целом, 10% → 12% и 30% → 32% внутри сегментов. Доля новых выросла с 20% до 60%, поэтому общий показатель падает при росте в каждой группе. По этим периодам нельзя установить эффект экрана. Возможное решение — ограничить дальнейший запуск, проверить логи, ошибки пополнения и источники притока новых клиентов, затем провести контролируемое сравнение. Срочный откат оправдан при подтверждённом ущербе.');
+add('Общая конверсия','На сколько процентных пунктов изменилась общая конверсия в пополнение? Возьми значение после запуска минус значение до него. Укажи знак при снижении.',-6,'п.п.','До запуска 1 300 / 5 000 = 26%. После запуска 1 000 / 5 000 = 20%. Разница −6 п.п.');
+add('Сегмент клиентов','На сколько процентов относительно своей исходной конверсии изменилась конверсия новых клиентов? Укажи знак при снижении.',20,'%','У новых показатель вырос с 100/1 000 = 10% до 360/3 000 = 12%. Относительное изменение 2 / 10 = 20%.');
+add('Сопоставимая аудитория','Какой была бы общая конверсия после запуска, если бы доли новых и давних клиентов остались как до запуска, а конверсии каждого сегмента были как после запуска?',28,'%','Берём веса старой аудитории. 0,2 × 12% + 0,8 × 32% = 28%. Это сравнение при фиксированном составе, а не доказательство причинного эффекта.');
+add('Вклад состава','Сохрани конверсии сегментов на уровне периода после запуска. Сколько дополнительных клиентов пополнили бы копилку при старом составе 5 000 показов по сравнению с фактическим результатом после запуска?',400,'клиентов','При прежних долях получили бы 1 000 × 12% + 4 000 × 32% = 1 400 пополнений. Фактически их 1 000. Разница 400. Расчёт зависит от предыдущего вопроса.');
+openQ('План проверки гипотезы','Можно вернуть старый экран части аудитории. Предложи эксперимент, который позволит решить, какой экран оставить. Опиши отбор клиентов, назначение вариантов, расчёт основной метрики, контроль рисков и критерий решения. Хватит 5–8 строк.','Сильный план задаёт доступную аудиторию до воздействия, стабильное случайное назначение по клиенту, при желании отдельно внутри сегментов. Основная метрика — доля назначенных с первым пополнением за 7 суток. Контроль ошибок, жалоб, суммы и почти немедленного вывода. Объём и длительность задают заранее по минимально ценному эффекту и мощности. Дождаться полного окна, проверить качество разделения и данных, затем сравнить эффект, его интервал и ограничения для запуска.');
+s=5;
+add('Фильтр платежей','Чему будет равно значение total после выполнения кода?',170,'','Значения 120 и 50 положительны. Ноль и −20 не входят в сумму.',`amounts = [120, -20, 0, 50]
+total = sum(x for x in amounts if x > 0)`);
+add('Уникальные клиенты','Какое целое число выведет этот код?',2,'','Множество seen содержит двух клиентов с успешной оплатой — 7 и 3. Повторная оплата клиента 7 не увеличит размер множества.',`events = [(7, "ok"), (7, "ok"), (9, "fail"), (3, "ok")]
+seen = set()
+for uid, status in events:
+    if status == "ok":
+        seen.add(uid)
+print(len(seen))`);
+pick('Подсчёт по группам','Нужно получить количество событий каждого типа. Какая строка должна стоять внутри цикла?',[
+'counts[event] += 1',
+'counts[event] = counts.get(event, 0) + 1',
+'counts[event] = 1',
+'counts[event] = counts.get(event, 1) + 1'],1,'У нового ключа начальное значение 0. Прямое прибавление к отсутствующему ключу вызвало бы KeyError.',`events = ["view", "pay", "view"]
+counts = {}
+for event in events:
+    # вставь строку здесь`);
+
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ids=s=>Q.map((q,i)=>q.s===s?i:-1).filter(i=>i>=0);
+const core=Q.findIndex(q=>q.s===5), nums=Q.map((_,i)=>i);
+const storage='fundamentals.product.ru.2026.v1.2';
+function fresh(){return {page:'intro',i:0,ans:{},flag:{},unknown:{},ms:Q.map(()=>0),py:false,finished:false}}
+let st=fresh(),persistent=true,stamp=Date.now(),mobile=false,timerId;
+try{const prev=JSON.parse(localStorage.getItem(storage));if(prev&&prev.ms?.length===Q.length&&Q[prev.i]&&prev.ans&&prev.flag&&prev.unknown){st=prev;if(st.page==='test')st.page='pause'}}catch{persistent=false}
+function save(){try{localStorage.setItem(storage,JSON.stringify(st))}catch{persistent=false}}
+function tick(){let now=Date.now();if(st.page==='test'&&!document.hidden&&!$('dialog').open)st.ms[st.i]+=Math.max(0,now-stamp);stamp=now}
+document.addEventListener('visibilitychange',()=>{stamp=Date.now();save()});
+window.addEventListener('pagehide',()=>{tick();save()});
+function fmt(ms){let n=Math.floor(ms/1000);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
+function total(){return st.ms.reduce((a,b)=>a+b,0)}
+function note(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(timerId);timerId=setTimeout(()=>$('toast').hidden=true,3200)}
+const btn=(a,t,c='',extra='')=>'<button type="button" class="'+c+'" data-a="'+a+'" '+extra+'>'+t+'</button>';
+const actual=i=>st.ans[i]!=null&&String(st.ans[i]).trim()!=='';
+const done=i=>actual(i)||!!st.unknown[i];
+const range=()=>nums.slice(0,st.py?Q.length:core);
+const num=x=>Number(String(x).replace(/[\s\u00a0]/g,'').replace(',','.').replace('−','-').replace(/%$/,''));
+const valid=x=>/^[+−-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)%?$/.test(String(x).trim().replace(/\s/g,''))&&Number.isFinite(num(x));
+const correct=i=>actual(i)&&Q[i].a!==null&&(Q[i].opts?st.ans[i]===Q[i].a:valid(st.ans[i])&&Math.abs(num(st.ans[i])-Q[i].a)<0.005001);
+const viewAns=i=>!actual(i)?(st.unknown[i]?'Не знаю':'Пропуск'):Q[i].opts?Q[i].opts[st.ans[i]]:String(st.ans[i]).trim();
+function change(page,i=st.i){tick();st.page=page;st.i=i;mobile=false;save();draw();window.scrollTo(0,0)}
+function renderStatus(){
+ $('status').innerHTML=st.page==='test'?'<span class="sideInfo small">'+(persistent?'Сохранено в браузере':'Без автосохранения')+'</span><span class="clock" id="clock">'+fmt(total())+'</span>'+btn('pause','Пауза','quiet'):st.page==='result'?btn('restart','Начать заново','quiet'):'<span class="tag">Стажировка · Junior</span>';
+}
+setInterval(()=>{tick();if($('clock'))$('clock').textContent=fmt(total());if(st.page==='test')save()},1000);
+function intro(){
+return `<section class="hero"><div class="lead">
+<div class="mini">Самопроверка &nbsp; / &nbsp; Финтех</div><h1>Готов ли ты к отбору<br>в аналитику?</h1>
+<p>Руслан, попробуй себя в роли продуктового аналитика банка. Посчитай метрики, напиши SQL и реши, стоит ли откатывать новый экран.</p>
+<div class="row">${btn('start','Начать диагностику &nbsp; →','pri')}<span style="font-size:14px;color:#d4ede6">≈ 60 мин &nbsp; · &nbsp; 28 заданий</span></div></div>
+<svg viewBox="0 0 450 370" aria-hidden="true">
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#438377"/></pattern><linearGradient id="glass" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#418272"/><stop offset="1" stop-color="#225151"/></linearGradient></defs>
+<rect x="4" y="12" width="430" height="346" fill="url(#grid)" opacity=".65"/>
+<g transform="rotate(-8 223 160)"><rect x="54" y="48" width="296" height="198" rx="22" fill="url(#glass)" stroke="#77a696"/>
+<text x="78" y="82" font-size="12" letter-spacing="2" fill="#dbf2e7">ПЕРВОЕ ПОПОЛНЕНИЕ</text>
+<path d="M78 204H326M78 161H326M78 118H326" stroke="#77a696" stroke-dasharray="4 5"/>
+<path d="M78 196L115 172L152 179L189 132L226 152L266 113L312 126" fill="none" stroke="#d3fb76" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><circle cx="312" cy="126" r="8" fill="#d3fb76" stroke="#244C48" stroke-width="3"/></g>
+<g transform="rotate(6 297 236)"><rect x="171" y="164" width="222" height="135" rx="19" fill="#e1faec"/>
+<text x="191" y="195" font-size="14" font-weight="bold" fill="#192F32">Копилка</text>
+<rect x="192" y="219" width="23" height="22" rx="5" fill="#aac8bf"/><rect x="224" y="209" width="23" height="32" rx="5" fill="#68a293"/><rect x="256" y="196" width="23" height="45" rx="5" fill="#176c59"/>
+<path d="M193 265H274" stroke="#91b9ae" stroke-width="6" stroke-linecap="round"/><circle cx="335" cy="236" r="31" fill="#16383c"/><text x="335" y="247" font-size="32" font-weight="bold" text-anchor="middle" fill="#d3fb76">₽</text></g>
+<circle cx="91" cy="277" r="34" fill="#d3fb76"/><path d="M77 277l10 10 18-21" stroke="#16383c" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></section>
+<div class="intro"><section class="panel"><div class="line"><h3>Что внутри</h3><span class="mini">5 тем + бонус</span></div>
+${sections.map((t,j)=>'<div class="row item"><span>0'+(j+1)+'</span><strong>'+t+(j===5?' · по желанию':'')+'</strong><small>'+ids(j).length+' зад. · '+lengths[j]+'</small></div>').join('')}</section>
+<section class="panel"><h3>Как получить полезный результат</h3><ul class="list"><li>Решай без поиска и ИИ. Можно взять бумагу и обычный калькулятор.</li><li>Отмечай сомнительные ответы. Если застрял, выбери «Не знаю». Время не ограничено.</li><li>24 задания проверяются автоматически. Для четырёх развёрнутых ответов будет разбор и файл для проверки в чате.</li></ul><div class="note">${persistent?'Прогресс сохраняется в этом браузере, если он разрешает локальное хранение. Для перерыва нажми «Пауза».':'Автосохранение недоступно. Не закрывай вкладку до выгрузки результата.'} Данные никуда не отправляются.</div></section></div>
+<div class="foot">Авторские учебные задания. Это не официальный экзамен Т-Банка.</div>`
+}
+function left(){
+ const list=range(),n=list.filter(done).length,section=Q[st.i].s;
+ return `<aside class="panel sidebar"><div class="line"><strong id="count">${n} из ${list.length}</strong>${btn('menu',mobile?'Скрыть ↑':'Задания ↓','smenu quiet')}<span class="tag sideInfo">Прогресс</span></div><div class="track"><div id="progress" style="width:${100*n/list.length}%"></div></div>
+ <div class="menu ${mobile?'show':''}">${sections.map((name,j)=>{
+ if(j===5&&!st.py)return '';
+ return btn('goto:'+ids(j)[0],esc(name)+'<span id="sec'+j+'">'+ids(j).filter(done).length+'/'+ids(j).length+'</span>','nav '+(section===j?'on':''))
+ }).join('')}
+ <div class="dots">${list.map(i=>btn('goto:'+i,i+1,'dot '+dotClass(i),'id="n'+i+'" aria-label="Задание '+(i+1)+'"')).join('')}</div>
+ <p class="small">Зелёный — ответ есть. Жёлтый — сомнение или «Не знаю».</p>
+ <div class="actions">${btn('review','К завершению','quiet')}</div></div></aside>`
+}
+function dotClass(i){return (st.unknown[i]||st.flag[i]?'unsure':actual(i)?'done':'')+(i===st.i?' here':'')}
+function sync(){
+ const list=range(),i=st.i,n=list.filter(done).length,section=Q[i].s;
+ $('count').textContent=n+' из '+list.length;$('progress').style.width=(n/list.length*100)+'%';
+ $('sec'+section).textContent=ids(section).filter(done).length+'/'+ids(section).length;
+ $('n'+i).className='dot '+dotClass(i);
+ $('unknown').className=st.unknown[i]?'light':'quiet';
+ $('unknown').textContent=st.unknown[i]?'✓ Не знаю':'Не знаю';
+ $('unknown').setAttribute('aria-pressed',String(!!st.unknown[i]));save()
+}
+function exercise(){
+ const i=st.i,q=Q[i],open=q.a===null;
+ const prompt=q.opts?'<div class="choices">'+q.opts.map((v,k)=>btn('pick:'+k,'<i>'+'АБВГ'[k]+'</i><span class="'+(q.s===2||q.s===5?'mono':'')+'">'+esc(v)+'</span>','choice '+(st.ans[i]===k?'pick':''),'aria-pressed="'+(st.ans[i]===k)+'"')).join('')+'</div>':open?
+ '<textarea id="input" aria-label="Развёрнутый ответ" class="'+(q.s===2?'mono':'')+'" rows="'+(q.s===2?10:6)+'" spellcheck="false" placeholder="'+(q.s===2?'SELECT …':'Запиши ход рассуждений…')+'">'+esc(st.ans[i])+'</textarea><p class="help">Открытый ответ. '+(q.s===2?'Код здесь не выполняется. ':'')+'Сохранится для отдельной проверки.</p>':
+ '<label class="units"><input id="input" type="text" inputmode="text" autocomplete="off" placeholder="Твой ответ" aria-label="Числовой ответ" value="'+esc(st.ans[i])+'"><span>'+q.unit+'</span></label><p class="help" id="validation">Введи число. Десятичный знак — точка или запятая.</p>';
+ return `<div class="shell">${left()}<section class="panel task">
+ <div class="line"><div class="mini">${q.s===5?'Бонус · ':''}${sections[q.s]}</div><span class="tag">${open?'Вручную':q.opts?'Один ответ':'Число'} &nbsp; · &nbsp; ${ids(q.s).indexOf(i)+1}/${ids(q.s).length}</span></div>
+ <h2>${esc(q.title)}</h2>${q.s===4?caseBox:''}
+ <p class="question">${esc(q.q)}</p>${q.extra?'<pre>'+esc(q.extra)+'</pre>':''}
+ ${prompt}
+ <div class="line" style="margin-top:16px"><label class="small"><input id="flag" type="checkbox" ${st.flag[i]?'checked':''}> Сомневаюсь в ответе</label>
+ ${btn('unknown',st.unknown[i]?'✓ Не знаю':'Не знаю',st.unknown[i]?'light':'quiet','id="unknown" aria-pressed="'+!!st.unknown[i]+'"')}</div>
+ <div class="actions">${btn('back','← Назад','',i===0?'disabled':'')}<div class="row">${btn('review','Сводка','quiet')}${btn('next',i===range().length-1?'К завершению →':'Дальше →','solid')}</div></div></section></div>`
+}
+function review(){
+ const blanks=range().filter(i=>!done(i)),flag=range().filter(i=>st.flag[i]||st.unknown[i]);
+ return `<div class="panel tight flow"><div class="mini">Перед проверкой</div><h2>Проверить ответы</h2><p>Заполнено ${range().filter(actual).length} из ${range().length}. «Не знаю» — ${range().filter(i=>st.unknown[i]).length}. Пропущено — ${blanks.length}. Время решения — ${fmt(total())}.</p>
+ ${[[blanks,'Без ответа'],[flag,'Сомнения и «Не знаю»']].map(([arr,t])=>arr.length?'<div><strong>'+t+'</strong><div class="dots">'+arr.map(i=>btn('goto:'+i,i+1,'dot unsure')).join('')+'</div></div>':'').join('')}
+ <div class="case flow"><h3>Python · отдельно</h3><p>3 вопроса на чтение кода. Можно пропустить. На основной результат не влияют.</p>${btn('python',st.py?'Вернуться к Python':'Пройти Python · 5 мин','light')}</div>
+ <p class="note">Основной балл учитывает 24 задания. «Не знаю» и пропуски дают 0. Четыре развёрнутых ответа останутся для ручной проверки. После открытия разбора изменить решения нельзя.</p>
+ <div class="actions">${btn('resume','← К заданиям')}${btn('finish','Завершить и проверить','solid')}</div></div>`
+}
+function draw(){
+ renderStatus();$('root').innerHTML=st.page==='intro'?intro():st.page==='test'?exercise():st.page==='review'?review():st.page==='result'?results():`<div class="panel tight flow"><div class="mini">Пауза · ${fmt(total())}</div><h2>Продолжим с задания ${st.i+1}</h2><p>${persistent?'Ответы сохранены на этом устройстве.':'Не закрывай вкладку. Автосохранение заблокировано.'} Время на паузе не считается.</p><div class="row">${btn('resume','Продолжить','solid')}${btn('restart','Начать заново','quiet')}</div></div>`;
+}
+
+const courses=[
+ [250389,'SQL для продактов · дни 7–9','Рассчитай окупаемость, конверсию и удержание вручную. Затем проверь числа запросом.'],
+ [3089,'Теория вероятностей','Пройди условную вероятность, теорему Байеса и независимость. Реши 10 новых задач и устно объясни три решения.'],
+ [293669,'PostgreSQL — начинаем!','В разделе «Оконные функции» сравни RANK и DENSE_RANK. Напиши LAG для предыдущего платежа и ROW_NUMBER для первого.'],
+ [76,'Основы статистики','Разбери доверительные интервалы и p-уровень. Объясни своими словами, чем значимый результат отличается от полезного для бизнеса.'],
+ [250389,'SQL для продактов · воронка и расследования','Разбери дни 8–9 и финальное расследование. Для каждого кейса напиши вывод, два возможных объяснения и способ их различить.'],
+ [58852,'Поколение Python · для начинающих','Пройди условия, циклы, списки и функции. Самостоятельно подсчитай число платящих клиентов без повторов.']
+];
+function stats(s){
+ const all=ids(s),arr=all.filter(i=>Q[i].a!==null),n=arr.length,full=arr.filter(actual).length,hit=arr.filter(correct).length,weak=arr.filter(i=>actual(i)&&st.flag[i]).length;
+ const conf=arr.filter(i=>correct(i)&&!st.flag[i]).length;
+ return {s,n,hit,full,conf,weak,ms:all.reduce((a,i)=>a+st.ms[i],0),pct:hit/n,label:full<n*.6?'Мало ответов':hit/n<.6?'Приоритет':hit/n<.8?'Закрепить':conf/n<.8?'Проверить ещё':'Хороший результат'};
+}
+const mainStats=()=>sections.slice(0,5).map((_,i)=>stats(i));
+function nextSteps(){
+ const a=mainStats().filter(x=>x.full>=Math.ceil(x.n*.6));
+ const order=[1,2,4,0,3];
+ return a.sort((x,y)=>x.pct-y.pct||x.conf/x.n-y.conf/y.n||order.indexOf(x.s)-order.indexOf(y.s)).filter(x=>x.pct<.8||x.conf/x.n<.8).slice(0,2);
+}
+function getCourse(s){
+ if(s===2&&[11,12,15].filter(i=>!correct(i)).length>[13,14].filter(i=>!correct(i)).length)return [63054,'Интерактивный тренажёр по SQL','Сосредоточься на группировке и запросах к связанным таблицам. Проверь один пример с отсутствующим платежом и один с дубликатами.'];
+ if(s===3&&correct(18)&&correct(19)&&[17,20,21].some(i=>!correct(i)))return [250389,'Практика A/B · день 8','Разбери воронку и A/B-тест. Затем запиши единицу рандомизации, защитные метрики и условия принятия решения.'];
+ return courses[s];
+}
+const url=id=>'https://stepik.org/course/'+id+'/promo';
+function courseCard(s){const [id,title,action]=getCourse(s);return '<div class="course"><div class="mini">'+sections[s]+'</div><a target="_blank" rel="noopener noreferrer" href="'+url(id)+'">'+title+' ↗</a><p>'+action+'</p></div>'}
+function titleMsg(){
+ const a=mainStats(),strong=a.filter(t=>t.conf/t.n>=.8).map(t=>sections[t.s]),few=a.filter(t=>t.full<t.n*.6).map(t=>sections[t.s]);
+ return (strong.length?'Лучше всего подтверждены темы «'+strong.join('», «')+'».':'Пока недостаточно уверенных правильных ответов, чтобы выделить сильную тему.')+(few.length?' Недостаточно ответов по темам «'+few.join('», «')+'».':'')+' Открытые решения оцениваются отдельно.'
+}
+function results(){
+ const a=mainStats(),n=a.reduce((sum,t)=>sum+t.hit,0),open=nums.filter(i=>Q[i].a===null&&actual(i)),todo=nextSteps();
+ const row=x=>`<div><div class="line"><strong>${sections[x.s]}</strong><b>${x.hit} / ${x.n}</b></div><div class="track" style="margin:8px 0 5px"><div style="width:${x.pct*100}%;background:${x.pct>=.8?'#14846a':x.pct>=.6?'#bf8522':'#cd653c'}"></div></div><div class="line small"><span>${x.label}</span><span>${fmt(x.ms)} · ответов ${x.full} из ${x.n}</span></div></div>`;
+ return `<div class="summary flow"><div class="mini">Результат · основные задания</div><h1>${n} из 24 &nbsp;·&nbsp; ${Math.round(n/24*100)}%</h1><p>${titleMsg()} Время с учётом всех блоков — ${fmt(total())}.</p>
+ <div class="row">${btn('download','Скачать ответы .txt ↓','pri')}${btn('copy','Скопировать отчёт')}</div>
+ <p style="font-size:14px">Прикрепи файл в этот чат. Там будут расчёты, выбранные варианты и открытые ответы (${open.length} из 4). Ничего не отправляется автоматически.</p><div hidden id="copybox"><textarea readonly aria-label="Текст отчёта" id="copytext"></textarea></div></div>
+ <div class="result"><section class="panel flow"><h3>По навыкам</h3>${a.map(row).join('')}<p class="small">Для сильного результата нужно не менее 80% верных ответов без отметки сомнения. Менее 60% попыток — мало данных. Это ориентиры для практики, не нормативы работодателя.</p></section>
+ <section class="panel flow"><h3>С чего начать</h3>${todo.length?'<p class="small">До двух приоритетов по доле верных ответов и уверенности. При равенстве выше ставим вероятность из-за прошлого отбора. Курсы Stepik доступны бесплатно на дату подбора.</p>'+todo.map(t=>courseCard(t.s)).join(''):a.some(t=>t.full<t.n*.6)?'<p>Сначала собери больше ответов в пропущенных блоках. До этого назначать курс преждевременно.</p>':'<p>Начни с проверки открытых ответов и устного интервью. По короткой части назначать базовый курс нет оснований.</p>'}
+ <div class="note">Задачи 26 и 27 связаны. Если в обеих одна ошибка, учитывай её как один пробел. Высокий балл в SQL показывает понимание запросов. Навык написания проверим по заданию 17.</div></section></div>
+ <section class="panel flow" style="margin-top:16px"><h3>Python · вне основного результата</h3>${st.py&&ids(5).some(done)?row(stats(5))+(stats(5).hit<3&&stats(5).full>=2?courseCard(5):'<p class="small">Этот блок проверяет только чтение короткого кода.</p>'):'<p>Блок пропущен. На основной балл это не влияет.</p>'}</section>
+ <section class="panel review flow"><div class="line"><h2>Разбор по заданиям</h2>${btn('errors','Только ошибки и пропуски','quiet','id="errFilter" aria-pressed="false"')}</div>
+ <p class="small">Открой строку для объяснения. У развёрнутых ответов приведён ориентир для проверки. Их качество автоматически не определяется.</p>
+ ${range().map(i=>{const q=Q[i],ok=correct(i),manual=q.a===null;return `<details data-good="${ok}"><summary><span class="${manual?'':ok?'green':'badtext'}">${i+1}. ${esc(q.title)}</span> &nbsp; <span class="tag ${manual?'warn':ok?'':'bad'}">${!actual(i)?viewAns(i):manual?'Вручную':ok?'Верно':'Ошибка'}</span>${st.flag[i]?' <span class="tag warn">Сомнение</span>':''}</summary><p class="question">${esc(q.q)}</p>${q.s===4?caseBox:''}${q.extra?'<pre>'+esc(q.extra)+'</pre>':''}<p><b>Твой ответ</b> · ${esc(viewAns(i))}</p>${manual?'':'<p class="green"><b>Верный ответ</b> · '+esc(q.opts?q.opts[q.a]:String(q.a).replace('.',',')+' '+q.unit)+'</p>'}<p class="note">${esc(q.why)}</p></details>`}).join('')}</section>
+ <div class="foot">Сохрани ответы до повторного прохождения. Вторая попытка с теми же вопросами проверяет также и память.</div>`
+}
+function report(){
+ const out=['Диагностика продуктового аналитика · версия 1.2','Время решения '+fmt(total())+'. Основной результат '+mainStats().reduce((s,x)=>s+x.hit,0)+'/24. Python отдельно.','Назначение — разбор ответов, проверка четырёх открытых задач и подбор бесплатных курсов.',titleMsg(),''];
+ for(let s=0;s<(st.py?6:5);s++){
+ let x=stats(s);out.push(sections[s]+' · '+x.hit+'/'+x.n+' · заполнено автозаданий '+x.full+' · '+fmt(x.ms));
+ if(s===4)out.push('До: новые 1000/100, давние 4000/1200. После: новые 3000/360, давние 2000/640. Первые показы / пополнившие за 7 суток. Две отдельные недельные когорты, полное окно наблюдения, без рандомизации. Новые — клиенты менее 30 дней.');
+ ids(s).forEach(i=>{
+ const q=Q[i];out.push('\n'+(i+1)+'. '+q.title+' · '+fmt(st.ms[i])+(st.flag[i]?' · сомнение':''),q.q);
+ if(q.extra)out.push(q.extra);
+ out.push('Ответ кандидата: '+viewAns(i));
+ if(q.a===null)out.push('Проверить вручную.');else out.push('Автопроверка: '+(correct(i)?'верно':actual(i)?'ошибка':'нет ответа')+'. Ключ: '+(q.opts?q.opts[q.a]:q.a+' '+q.unit));
+ });out.push('');
+ }
+ if(!st.py)out.push('Python пропущен.');
+ out.push('Предварительные приоритеты по автопроверке: '+(nextSteps().map(x=>sections[x.s]).join(', ')||'не назначены'));return out.join('\n');
+}
+function download(){let a=document.createElement('a');let obj=URL.createObjectURL(new Blob(['\uFEFF',report()],{type:'text/plain;charset=utf-8'}));a.href=obj;a.download='Product_Answers.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(obj),20000)}
+async function copy(){try{await navigator.clipboard.writeText(report());note('Отчёт скопирован. Вставь его в чат.')}catch{$('copybox').hidden=false;$('copytext').value=report();$('copytext').select();note('Скопируй выделенный текст вручную.')}}
+function confirmAction(head,prompt,label,act){
+ tick();$('dh').textContent=head;$('dp').textContent=prompt;$('db').innerHTML=btn('cancel','Отмена')+btn(act,label,'solid');$('dialog').showModal()
+}
+$('dialog').addEventListener('close',()=>stamp=Date.now());
+function numberReady(){const i=st.i;return !(actual(i)&&Q[i].a!==null&&!Q[i].opts&&!valid(st.ans[i]))}
+document.addEventListener('input',e=>{
+ if(e.target.id!=='input')return;
+ st.ans[st.i]=e.target.value;delete st.unknown[st.i];
+ if($('validation')){$('validation').textContent=numberReady()?'Введи число. Десятичный знак — точка или запятая.':'Нужно одно число без единиц измерения.';$('validation').className=numberReady()?'help':'help badtext'}
+ sync()
+});
+document.addEventListener('change',e=>{if(e.target.id==='flag'){st.flag[st.i]=e.target.checked;sync()}});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-a]');if(!b)return;
+ const [a,k]=b.dataset.a.split(':'),i=st.i;
+ if(st.page==='test'&&['next','review','goto','back'].includes(a)&&!numberReady()){note('Исправь число или сотри ответ.');$('input').focus();return}
+ switch(a){
+ case 'start':change('test',0);break;
+ case 'pause':change('pause');break;
+ case 'resume':change('test');break;
+ case 'menu':mobile=!mobile;document.querySelector('.menu').classList.toggle('show',mobile);b.textContent=mobile?'Скрыть ↑':'Задания ↓';break;
+ case 'goto':change('test',Number(k));break;
+ case 'review':change('review');break;
+ case 'python':st.py=true;change('test',core);break;
+ case 'next':if(i+1===range().length)change('review');else change('test',i+1);break;
+ case 'back':if(i)change('test',i-1);break;
+ case 'pick':if(st.ans[i]===Number(k))delete st.ans[i];else st.ans[i]=Number(k);delete st.unknown[i];document.querySelectorAll('.choice').forEach((z,j)=>{z.classList.toggle('pick',st.ans[i]===j);z.setAttribute('aria-pressed',String(st.ans[i]===j))});sync();break;
+ case 'unknown':if(actual(i)&&Q[i].a===null){confirmAction('Очистить решение?','«Не знаю» удалит введённый текст. Можно оставить ответ и отметить сомнение.','Очистить','clearopen');break}
+ st.unknown[i]=!st.unknown[i];delete st.ans[i];delete st.flag[i];save();draw();break;
+ case 'clearopen':$('dialog').close();st.unknown[i]=true;delete st.ans[i];delete st.flag[i];save();draw();break;
+ case 'finish':confirmAction('Показать результат?','После этого откроются правильные ответы. Для повторной попытки нужно будет начать заново.','Проверить','grade');break;
+ case 'grade':$('dialog').close();st.finished=true;change('result');break;
+ case 'restart':confirmAction('Начать заново?','Старая попытка будет удалена из браузера. Сначала сохрани файл с результатами, если он нужен.','Начать заново','reset');break;
+ case 'reset':$('dialog').close();st=fresh();change('intro');break;
+ case 'cancel':$('dialog').close();break;
+ case 'download':download();break;
+ case 'copy':copy();break;
+ case 'errors':{let hide=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(hide));b.textContent=hide?'Все задания':'Только ошибки и пропуски';document.querySelectorAll('details[data-good="true"]').forEach(d=>d.hidden=hide);break}
+ }
+});
+draw();
+</script></body></html>
